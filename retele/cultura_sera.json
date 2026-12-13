@@ -1,0 +1,91 @@
+{
+  "name": "AgroAdvisor - cultura in sera",
+  "nodes": [
+    {
+      "name": "Ventilatie",
+      "values": ["Da", "Nu"],
+      "parents": [],
+      "table": {
+        "": [0.7, 0.3]
+      }
+    },
+    {
+      "name": "Temperatura_sera",
+      "values": ["Scazuta", "Optima", "Ridicata"],
+      "parents": [],
+      "table": {
+        "": [0.15, 0.6, 0.25]
+      }
+    },
+    {
+      "name": "Tratament_fungicid",
+      "values": ["Da", "Nu"],
+      "parents": [],
+      "table": {
+        "": [0.5, 0.5]
+      }
+    },
+    {
+      "name": "Rotatia_culturilor",
+      "values": ["Da", "Nu"],
+      "parents": [],
+      "table": {
+        "": [0.55, 0.45]
+      }
+    },
+    {
+      "name": "Umiditate_aer",
+      "values": ["Scazuta", "Medie", "Ridicata"],
+      "parents": ["Ventilatie"],
+      "table": {
+        "Da": [0.25, 0.55, 0.2],
+        "Nu": [0.05, 0.35, 0.6]
+      }
+    },
+    {
+      "name": "Boli",
+      "values": ["Da", "Nu"],
+      "parents": ["Umiditate_aer", "Tratament_fungicid"],
+      "table": {
+        "Scazuta,Da": [0.05, 0.95],
+        "Scazuta,Nu": [0.12, 0.88],
+        "Medie,Da": [0.1, 0.9],
+        "Medie,Nu": [0.3, 0.7],
+        "Ridicata,Da": [0.2, 0.8],
+        "Ridicata,Nu": [0.55, 0.45]
+      }
+    },
+    {
+      "name": "Daunatori",
+      "values": ["Da", "Nu"],
+      "parents": ["Temperatura_sera", "Rotatia_culturilor"],
+      "table": {
+        "Scazuta,Da": [0.05, 0.95],
+        "Scazuta,Nu": [0.15, 0.85],
+        "Optima,Da": [0.12, 0.88],
+        "Optima,Nu": [0.35, 0.65],
+        "Ridicata,Da": [0.25, 0.75],
+        "Ridicata,Nu": [0.55, 0.45]
+      }
+    },
+    {
+      "name": "Randament",
+      "values": ["Slab", "Mediu", "Bun"],
+      "parents": ["Boli", "Daunatori", "Temperatura_sera"],
+      "table": {
+        "Da,Da,Scazuta": [0.611, 0.217, 0.172],
+        "Da,Da,Optima": [0.475, 0.225, 0.3],
+        "Da,Da,Ridicata": [0.611, 0.217, 0.172],
+        "Da,Nu,Scazuta": [0.441, 0.227, 0.332],
+        "Da,Nu,Optima": [0.305, 0.235, 0.46],
+        "Da,Nu,Ridicata": [0.441, 0.227, 0.332],
+        "Nu,Da,Scazuta": [0.356, 0.232, 0.412],
+        "Nu,Da,Optima": [0.22, 0.24, 0.54],
+        "Nu,Da,Ridicata": [0.356, 0.232, 0.412],
+        "Nu,Nu,Scazuta": [0.186, 0.242, 0.572],
+        "Nu,Nu,Optima": [0.05, 0.25, 0.7],
+        "Nu,Nu,Ridicata": [0.186, 0.242, 0.572]
+      }
+    }
+  ]
+}

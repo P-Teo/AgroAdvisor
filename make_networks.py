@@ -85,6 +85,45 @@ field_nodes = [
 ]
 write_network("retele", "cultura_camp.json", "AgroAdvisor - cultura in camp", field_nodes)
 
+# Reteaua 2: cultura in sera
+humidity_values = ["Scazuta", "Medie", "Ridicata"]
+greenhouse_temperature_values = ["Scazuta", "Optima", "Ridicata"]
+
+humidity_table = {"Da": [0.25, 0.55, 0.20], "Nu": [0.05, 0.35, 0.60]}
+greenhouse_disease_table = {
+    "Scazuta,Da": [0.05, 0.95], "Scazuta,Nu": [0.12, 0.88],
+    "Medie,Da": [0.10, 0.90], "Medie,Nu": [0.30, 0.70],
+    "Ridicata,Da": [0.20, 0.80], "Ridicata,Nu": [0.55, 0.45],
+}
+greenhouse_pests_table = {
+    "Scazuta,Da": [0.05, 0.95], "Scazuta,Nu": [0.15, 0.85],
+    "Optima,Da": [0.12, 0.88], "Optima,Nu": [0.35, 0.65],
+    "Ridicata,Da": [0.25, 0.75], "Ridicata,Nu": [0.55, 0.45],
+}
+greenhouse_yield_table = {}
+for disease, pests, temperature in itertools.product(YES_NO, YES_NO, greenhouse_temperature_values):
+    penalty = 0.0
+    if disease == "Da":
+        penalty += 1.5
+    if pests == "Da":
+        penalty += 1.0
+    if temperature != "Optima":
+        penalty += 0.8
+    greenhouse_yield_table[",".join([disease, pests, temperature])] = yield_row(penalty)
+
+greenhouse_nodes = [
+    {"name": "Ventilatie", "values": YES_NO, "parents": [], "table": {"": [0.70, 0.30]}},
+    {"name": "Temperatura_sera", "values": greenhouse_temperature_values, "parents": [], "table": {"": [0.15, 0.60, 0.25]}},
+    {"name": "Tratament_fungicid", "values": YES_NO, "parents": [], "table": {"": [0.50, 0.50]}},
+    {"name": "Rotatia_culturilor", "values": YES_NO, "parents": [], "table": {"": [0.55, 0.45]}},
+    {"name": "Umiditate_aer", "values": humidity_values, "parents": ["Ventilatie"], "table": humidity_table},
+    {"name": "Boli", "values": YES_NO, "parents": ["Umiditate_aer", "Tratament_fungicid"], "table": greenhouse_disease_table},
+    {"name": "Daunatori", "values": YES_NO, "parents": ["Temperatura_sera", "Rotatia_culturilor"], "table": greenhouse_pests_table},
+    {"name": "Randament", "values": ["Slab", "Mediu", "Bun"],
+     "parents": ["Boli", "Daunatori", "Temperatura_sera"], "table": greenhouse_yield_table},
+]
+write_network("retele", "cultura_sera.json", "AgroAdvisor - cultura in sera", greenhouse_nodes)
+
 # Retea de validare: Gripa (din curs)
 flu_nodes = [
     {"name": "Gripa", "values": YES_NO, "parents": [], "table": {"": [0.1, 0.9]}},
