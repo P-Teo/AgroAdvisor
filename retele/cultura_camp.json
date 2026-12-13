@@ -1,0 +1,107 @@
+{
+  "name": "AgroAdvisor - cultura in camp",
+  "nodes": [
+    {
+      "name": "Precipitatii",
+      "values": ["Putine", "Normale", "Multe"],
+      "parents": [],
+      "table": {
+        "": [0.3, 0.5, 0.2]
+      }
+    },
+    {
+      "name": "Temperatura",
+      "values": ["Scazuta", "Moderata", "Ridicata"],
+      "parents": [],
+      "table": {
+        "": [0.2, 0.55, 0.25]
+      }
+    },
+    {
+      "name": "Irigare",
+      "values": ["Da", "Nu"],
+      "parents": [],
+      "table": {
+        "": [0.4, 0.6]
+      }
+    },
+    {
+      "name": "Fertilizare",
+      "values": ["Da", "Nu"],
+      "parents": [],
+      "table": {
+        "": [0.6, 0.4]
+      }
+    },
+    {
+      "name": "Umiditate_sol",
+      "values": ["Scazuta", "Optima", "Excesiva"],
+      "parents": ["Precipitatii", "Irigare"],
+      "table": {
+        "Putine,Da": [0.2, 0.7, 0.1],
+        "Putine,Nu": [0.75, 0.23, 0.02],
+        "Normale,Da": [0.05, 0.65, 0.3],
+        "Normale,Nu": [0.2, 0.7, 0.1],
+        "Multe,Da": [0.01, 0.29, 0.7],
+        "Multe,Nu": [0.05, 0.5, 0.45]
+      }
+    },
+    {
+      "name": "Boli",
+      "values": ["Da", "Nu"],
+      "parents": ["Umiditate_sol", "Temperatura"],
+      "table": {
+        "Scazuta,Scazuta": [0.05, 0.95],
+        "Scazuta,Moderata": [0.1, 0.9],
+        "Scazuta,Ridicata": [0.15, 0.85],
+        "Optima,Scazuta": [0.08, 0.92],
+        "Optima,Moderata": [0.15, 0.85],
+        "Optima,Ridicata": [0.25, 0.75],
+        "Excesiva,Scazuta": [0.25, 0.75],
+        "Excesiva,Moderata": [0.45, 0.55],
+        "Excesiva,Ridicata": [0.6, 0.4]
+      }
+    },
+    {
+      "name": "Daunatori",
+      "values": ["Da", "Nu"],
+      "parents": ["Temperatura"],
+      "table": {
+        "Scazuta": [0.1, 0.9],
+        "Moderata": [0.25, 0.75],
+        "Ridicata": [0.45, 0.55]
+      }
+    },
+    {
+      "name": "Randament",
+      "values": ["Slab", "Mediu", "Bun"],
+      "parents": ["Umiditate_sol", "Fertilizare", "Boli", "Daunatori"],
+      "table": {
+        "Scazuta,Da,Da,Da": [0.645, 0.215, 0.14],
+        "Scazuta,Da,Da,Nu": [0.475, 0.225, 0.3],
+        "Scazuta,Da,Nu,Da": [0.39, 0.23, 0.38],
+        "Scazuta,Da,Nu,Nu": [0.22, 0.24, 0.54],
+        "Scazuta,Nu,Da,Da": [0.815, 0.165, 0.02],
+        "Scazuta,Nu,Da,Nu": [0.645, 0.215, 0.14],
+        "Scazuta,Nu,Nu,Da": [0.56, 0.22, 0.22],
+        "Scazuta,Nu,Nu,Nu": [0.39, 0.23, 0.38],
+        "Optima,Da,Da,Da": [0.475, 0.225, 0.3],
+        "Optima,Da,Da,Nu": [0.305, 0.235, 0.46],
+        "Optima,Da,Nu,Da": [0.22, 0.24, 0.54],
+        "Optima,Da,Nu,Nu": [0.05, 0.25, 0.7],
+        "Optima,Nu,Da,Da": [0.645, 0.215, 0.14],
+        "Optima,Nu,Da,Nu": [0.475, 0.225, 0.3],
+        "Optima,Nu,Nu,Da": [0.39, 0.23, 0.38],
+        "Optima,Nu,Nu,Nu": [0.22, 0.24, 0.54],
+        "Excesiva,Da,Da,Da": [0.611, 0.217, 0.172],
+        "Excesiva,Da,Da,Nu": [0.441, 0.227, 0.332],
+        "Excesiva,Da,Nu,Da": [0.356, 0.232, 0.412],
+        "Excesiva,Da,Nu,Nu": [0.186, 0.242, 0.572],
+        "Excesiva,Nu,Da,Da": [0.781, 0.199, 0.02],
+        "Excesiva,Nu,Da,Nu": [0.611, 0.217, 0.172],
+        "Excesiva,Nu,Nu,Da": [0.526, 0.222, 0.252],
+        "Excesiva,Nu,Nu,Nu": [0.356, 0.232, 0.412]
+      }
+    }
+  ]
+}
